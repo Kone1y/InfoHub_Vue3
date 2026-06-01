@@ -1,18 +1,25 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
+import DefaultLayout from '@/components/layout/DefaultLayout.vue'
 
 const publicRoutes: RouteRecordRaw[] = [
   {
     path: '/',
-    name: 'Home',
-    component: () => import('@/views/HomeView.vue'),
-    meta: { title: '首页' },
-  },
-  {
-    path: '/404',
-    name: 'NotFound',
-    component: () => import('@/views/NotFoundView.vue'),
-    meta: { title: '页面不存在' },
+    component: DefaultLayout,
+    children: [
+      {
+        path: '',
+        name: 'Home',
+        component: () => import('@/views/HomeView.vue'),
+        meta: { title: '首页' },
+      },
+      {
+        path: '404',
+        name: 'NotFound',
+        component: () => import('@/views/NotFoundView.vue'),
+        meta: { title: '页面不存在' },
+      },
+    ],
   },
 ]
 
