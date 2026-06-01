@@ -1,0 +1,21 @@
+html.dark {
+  .el-card {
+    --el-card-bg-color: #1d1e1f;
+  }
+  .el-menu {
+    --el-menu-bg-color: #141414;
+    --el-menu-hover-bg-color: #1d1e1f;
+  }
+  .el-input__wrapper {
+    --el-input-bg-color: #1d1e1f;
+  }
+  .el-table {
+    --el-table-bg-color: #141414;
+    --el-table-tr-bg-color: #141414;
+    --el-table-header-bg-color: #1d1e1f;
+  }
+  img {
+    filter: brightness(0.85);
+    transition: filter 0.3s ease;
+  }
+}
