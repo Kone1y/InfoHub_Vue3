@@ -55,6 +55,17 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'highlight.js': ['highlight.js'],
+          'markdown-it': ['markdown-it'],
+          'echarts': ['echarts', 'vue-echarts'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     proxy: {
@@ -63,8 +74,5 @@ export default defineConfig({
         changeOrigin: true,
       },
     },
-  },
-  test: {
-    environment: 'happy-dom',
   },
 })

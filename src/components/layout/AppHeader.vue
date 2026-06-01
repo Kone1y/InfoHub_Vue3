@@ -23,7 +23,9 @@
           @keyup.enter="handleSearch"
         />
         <el-dropdown trigger="click" @command="handleLangCommand">
-          <el-button :icon="Language" circle />
+          <el-button circle @click="handleLangCommand(appStore.locale === 'zh-CN' ? 'en-US' : 'zh-CN')">
+            <span style="font-size: 13px;">{{ appStore.locale === 'zh-CN' ? '中' : 'EN' }}</span>
+          </el-button>
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item command="zh-CN">中文</el-dropdown-item>
@@ -32,7 +34,20 @@
           </template>
         </el-dropdown>
         <el-button :icon="themeStore.mode === 'dark' ? 'Sunny' : 'Moon'" circle @click="themeStore.toggleTheme" />
-        <router-link to="/login">
+        <template v-if="authStore.isLoggedIn">
+          <el-dropdown trigger="click">
+            <el-avatar :size="32" :src="authStore.user?.avatar || undefined">
+              {{ authStore.user?.username?.charAt(0)?.toUpperCase() }}
+            </el-avatar>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item>{{ authStore.user?.username }}</el-dropdown-item>
+                <el-dropdown-item divided @click="handleLogout">{{ $t('auth.logout') }}</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </template>
+        <router-link v-else to="/login">
           <el-button type="primary" size="small">{{ $t('nav.login') }}</el-button>
         </router-link>
         <el-button class="mobile-menu-btn" :icon="Menu" circle @click="appStore.toggleSidebar" />
@@ -48,15 +63,23 @@ import { useI18n } from 'vue-i18n'
 import { Search, Menu } from '@element-plus/icons-vue'
 import { useThemeStore } from '@/stores/theme'
 import { useAppStore } from '@/stores/app'
+import { useAuthStore } from '@/stores/auth'
+import { useAuth } from '@/composables/useAuth'
 
 const router = useRouter()
 const route = useRoute()
 const { locale } = useI18n()
 const themeStore = useThemeStore()
 const appStore = useAppStore()
+const authStore = useAuthStore()
+const { logout } = useAuth()
 
 const searchQuery = ref('')
 const currentRoute = computed(() => route.path)
+
+async function handleLogout() {
+  await logout()
+}
 
 function handleSearch() {
   if (searchQuery.value.trim()) {
