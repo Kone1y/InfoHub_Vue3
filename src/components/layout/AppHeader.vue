@@ -45,7 +45,7 @@
 import { ref, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Search, Language, Menu } from '@element-plus/icons-vue'
+import { Search, Menu } from '@element-plus/icons-vue'
 import { useThemeStore } from '@/stores/theme'
 import { useAppStore } from '@/stores/app'
 
